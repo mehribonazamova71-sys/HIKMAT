@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HIKMAT - Maqollar olami</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>🌿 HIKMAT</h1>
+        <p>Maqollar va aforizmlar olamiga xush kelibsiz!</p>
+    </header>
+
+    <main>
+        <section class="card">
+            <h2>Bugungi hikmat</h2>
+            <div class="quote">“{{ maqol }}”</div>
+            <a href="{{ url_for('bosh_sahifa') }}" class="button">
+                Yana bir hikmat
+            </a>
+        </section>
+
+        <section class="card">
+            <h2>Yangi maqol qo‘shish</h2>
+            <form action="/yangi" method="POST">
+                <input type="text" name="maqol"
+                       placeholder="Maqol yozing..." required>
+                <button type="submit">Qo‘shish</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Maqollar to‘plami</h2>
+            {% for item in maqollar %}
+                <p class="item">✦ {{ item }}</p>
+            {% endfor %}
+        </section>
+    </main>
+
+    <footer>
+        © 2026 HIKMAT | Bilim va donolik manbai
+    </footer>
+
+</body>
+</html>
